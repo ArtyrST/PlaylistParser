@@ -1,0 +1,92 @@
+<Window
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="using:HeartPlaylistParser.ViewModels"
+    xmlns:models="using:HeartPlaylistParser.Models"
+    x:Class="HeartPlaylistParser.Views.MainWindow"
+    x:DataType="vm:MainWindowViewModel"
+    Width="1000"
+    Height="680"
+    MinWidth="760"
+    MinHeight="520"
+    Title="Playlist Parser"
+    mc:Ignorable="d">
+
+    <Grid Margin="22" RowDefinitions="Auto,Auto,Auto,Auto,*" RowSpacing="16">
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+            <TextBox
+                Grid.Column="0"
+                Text="{Binding Url}"
+                Watermark="Playlist URL" />
+
+            <Button
+                Grid.Column="1"
+                Content="Load"
+                Command="{Binding LoadPlaylistCommand}"
+                IsEnabled="{Binding !IsLoading}"
+                Padding="24,8" />
+        </Grid>
+
+        <Grid Grid.Row="1" ColumnDefinitions="120,*" ColumnSpacing="18">
+            <Border
+                Grid.Column="0"
+                Width="120"
+                Height="120"
+                Background="#E1E1E1"
+                CornerRadius="8">
+                <Image Source="{Binding Avatar}" Stretch="UniformToFill" />
+            </Border>
+
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="8">
+                <TextBlock
+                    Text="{Binding PlaylistName}"
+                    FontSize="26"
+                    FontWeight="SemiBold"
+                    TextWrapping="Wrap" />
+
+                <TextBlock
+                    Text="{Binding Description}"
+                    Opacity="0.72"
+                    TextWrapping="Wrap" />
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="2" ColumnDefinitions="Auto,*" ColumnSpacing="12">
+            <ProgressBar
+                Grid.Column="0"
+                Width="110"
+                IsIndeterminate="True"
+                IsVisible="{Binding IsLoading}" />
+
+            <TextBlock
+                Grid.Column="1"
+                Text="{Binding StatusMessage}"
+                VerticalAlignment="Center"
+                TextWrapping="Wrap" />
+        </Grid>
+
+        <Border Grid.Row="3" Background="#202020" Padding="12,8" CornerRadius="6,6,0,0">
+            <Grid ColumnDefinitions="2*,2*,2*,*" ColumnSpacing="12">
+                <TextBlock Grid.Column="0" Text="Song" FontWeight="Bold" />
+                <TextBlock Grid.Column="1" Text="Artist" FontWeight="Bold" />
+                <TextBlock Grid.Column="2" Text="Album" FontWeight="Bold" />
+                <TextBlock Grid.Column="3" Text="Duration" FontWeight="Bold" />
+            </Grid>
+        </Border>
+
+        <ListBox Grid.Row="4" ItemsSource="{Binding Songs}">
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="models:Song">
+                    <Grid Margin="8" ColumnDefinitions="2*,2*,2*,*" ColumnSpacing="12">
+                        <TextBlock Grid.Column="0" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Grid.Column="1" Text="{Binding Artist}" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Grid.Column="2" Text="{Binding Album}" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Grid.Column="3" Text="{Binding Duration}" />
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </Grid>
+</Window>
